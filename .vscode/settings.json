@@ -1,0 +1,61 @@
+{
+  // ==========================================
+  // CONFIGURAÇÕES GERAIS DE ARQUIVOS
+  // ==========================================
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/CVS": true,
+    "**/.DS_Store": true,
+    "**/thumbs.db": true,
+    "**/__pycache__": true,     // Esconde os arquivos compilados poluídos do Python
+    "**/*.pyc": true            // Esconde os binários do Python
+  },
+
+  // ==========================================
+  // CONFIGURAÇÃO DO AMBIENTE PYTHON E UV
+  // ==========================================
+  "python.languageServer": "Pylance",
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python", // Aponta direto para o env do uv
+  "python-envs.alwaysUseUv": true, // Força a extensão de Python a usar o uv nos bastidores
+
+  "python.analysis.typeCheckingMode": "basic", // Ativa análise de tipos para pegar bugs antes de rodar
+  "python.analysis.autoImportCompletions": true, // Auto-importa o que você digita na View do Django
+
+  // ==========================================
+  // O BRILHO DO ECOSSISTEMA: RUFF (Linter e Formatter)
+  // ==========================================
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff", // Define o Ruff como formatador padrão
+    "editor.formatOnSave": true,                     // Formata o código toda vez que salva (Ctrl+S)
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",              // Conserta avisos e remove imports inúteis ao salvar
+      "source.organizeImports.ruff": "explicit"      // Ordena todos os imports alfabeticamente ao salvar
+    }
+  },
+
+  // Garante que o Ruff leia as regras do seu pyproject.toml se ele existir
+  "ruff.configurationPreference": "filesystemFirst",
+
+  // ==========================================
+  // AJUSTES PARA DESENVOLVIMENTO WEB (HTML/Django Templates)
+  // ==========================================
+  "emmet.includeLanguages": {
+    "django-html": "html" // Permite usar atalhos Emmet (ex: div.container) em arquivos html do Django
+  },
+  "files.associations": {
+    "*.html": "django-html" // Identifica a sintaxe de templates do Django de forma nativa
+  },
+
+  // ==========================================
+  // ESTÉTICA E PRODUTIVIDADE DO EDITOR
+  // ==========================================
+  "editor.fontSize": 16,
+  "files.autoSave": "afterDelay",
+  "editor.rulers": [80, 119], // Linhas guias no fundo do código (padrão PEP8 e padrão Django)
+  "editor.tabSize": 4,
+  "editor.insertSpaces": true,
+  "editor.minimap.enabled": false, // Desativa o mapa lateral para ganhar área útil de código
+  "editor.stickyScroll.enabled": true // Mantém o nome da Classe/Função no topo enquanto você rola a tela
+}
